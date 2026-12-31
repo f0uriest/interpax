@@ -5,6 +5,8 @@ Changelog
 ``axis != 0``, which also affected all the spline classes derived from ``PPoly``.
 - Fix ``approx_df`` with ``method="cubic2"`` failing for the default ``axis=-1`` when
 ``bc_type`` is ``"natural"``, ``"clamped"`` or explicit derivative values.
+- Fix ``fft_interp1d`` returning results in the wrong order along the trailing axes of
+``f`` and along the shifts ``sx`` when either has more than one element.
 
 
 v0.3.16
