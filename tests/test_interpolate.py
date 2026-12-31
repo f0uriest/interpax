@@ -506,6 +506,25 @@ def test_fft_interp1d(dtype):
 
 
 @pytest.mark.unit
+@pytest.mark.parametrize("n", [5, 8, 9, 16])
+def test_fft_interp1d_trailing_axes(n):
+    """Test that trailing axes of f and multiple shifts keep their order."""
+    dx = 2 * np.pi / 8
+    x = np.arange(8) * dx
+    xq = np.arange(n) * 2 * np.pi / n
+    amp = np.arange(1.0, 7.0).reshape(2, 3)
+    sx = np.array([0.0, 0.5, 1.0])
+    f = np.sin(x)[:, None, None] * amp
+
+    fq = fft_interp1d(f, n)
+    np.testing.assert_allclose(fq, np.sin(xq)[:, None, None] * amp, atol=1e-12)
+
+    fq = fft_interp1d(f, n, sx=sx, dx=dx)
+    true = np.sin(xq[:, None] + sx)[:, None, None, :] * amp[..., None]
+    np.testing.assert_allclose(fq, true, atol=1e-12)
+
+
+@pytest.mark.unit
 @pytest.mark.parametrize(
     "dtype", [jnp.float32, jnp.float64, jnp.complex64, jnp.complex128]
 )

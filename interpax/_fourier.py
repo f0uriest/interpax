@@ -41,7 +41,9 @@ def fft_interp1d(
     pad = ((n - nx) // 2, n - nx - (n - nx) // 2)
     if nx % 2 != 0:
         pad = pad[::-1]
-    c = jnp.fft.ifftshift(_pad_along_axis(jnp.fft.fftshift(c, axes=0), pad, axis=0))
+    c = jnp.fft.ifftshift(
+        _pad_along_axis(jnp.fft.fftshift(c, axes=0), pad, axis=0), axes=0
+    )
     out = jnp.fft.fft(c, axis=0)
     if jnp.iscomplexobj(f):
         return out.astype(f.dtype)
